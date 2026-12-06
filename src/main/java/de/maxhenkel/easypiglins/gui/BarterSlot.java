@@ -8,7 +8,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class BarterSlot extends Slot {
 
     public BarterSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Section.INPUT);
     }
 
     @Override
