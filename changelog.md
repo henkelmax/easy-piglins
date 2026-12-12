@@ -1,1 +1,2 @@
 - Only allow vanilla piglins to be picked up
+- Fixed error when placing down picked up piglins multiple times

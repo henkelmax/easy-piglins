@@ -36,26 +36,25 @@ public class PiglinItem extends Item {
         Level world = context.getLevel();
         if (world.isClientSide()) {
             return InteractionResult.SUCCESS;
-        } else {
-            ItemStack itemstack = context.getItemInHand();
-            BlockPos blockpos = context.getClickedPos();
-            Direction direction = context.getClickedFace();
-            BlockState blockstate = world.getBlockState(blockpos);
-
-            if (!blockstate.getCollisionShape(world, blockpos).isEmpty()) {
-                blockpos = blockpos.relative(direction);
-            }
-
-            Piglin piglin = PiglinData.createPiglin(itemstack, world);
-
-            piglin.setPos(blockpos.getX() + 0.5D, blockpos.getY(), blockpos.getZ() + 0.5);
-
-            if (world.addFreshEntity(piglin)) {
-                itemstack.shrink(1);
-            }
-
-            return InteractionResult.CONSUME;
         }
+        ItemStack itemstack = context.getItemInHand();
+        BlockPos blockpos = context.getClickedPos();
+        Direction direction = context.getClickedFace();
+        BlockState blockstate = world.getBlockState(blockpos);
+
+        if (!blockstate.getCollisionShape(world, blockpos).isEmpty()) {
+            blockpos = blockpos.relative(direction);
+        }
+
+        Piglin piglin = PiglinData.createPiglin(itemstack, world, false);
+
+        piglin.setPos(blockpos.getX() + 0.5D, blockpos.getY(), blockpos.getZ() + 0.5);
+
+        if (world.addFreshEntity(piglin)) {
+            itemstack.shrink(1);
+        }
+
+        return InteractionResult.CONSUME;
     }
 
     @Override

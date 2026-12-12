@@ -24,7 +24,7 @@ public class PiglinDispenseBehavior implements DispenseBehavior {
         Direction direction = source.state().getValue(DispenserBlock.FACING);
         BlockPos blockpos = source.pos().relative(direction);
         Level world = source.level();
-        Piglin piglin = PiglinData.createPiglin(dispensed, world);
+        Piglin piglin = PiglinData.createPiglin(dispensed, world, false);
         piglin.snapTo(blockpos.getX() + 0.5D, blockpos.getY(), blockpos.getZ() + 0.5D, direction.toYRot(), 0F);
         world.addFreshEntity(piglin);
         dispensed.shrink(1);
