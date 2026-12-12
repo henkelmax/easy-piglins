@@ -5,6 +5,7 @@ import de.maxhenkel.easypiglins.items.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
@@ -18,11 +19,12 @@ public class PiglinEvents {
 
     @SubscribeEvent
     public void onClick(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof Piglin)) {
+        if (!(event.getTarget() instanceof Piglin piglin)) {
             return;
         }
-
-        Piglin piglin = (Piglin) event.getTarget();
+        if (!piglin.getType().equals(EntityTypes.PIGLIN)) {
+            return;
+        }
         Player player = event.getEntity();
 
         if (!(player.level() instanceof ServerLevel serverLevel) || !player.isShiftKeyDown() || piglin.isBaby()) {

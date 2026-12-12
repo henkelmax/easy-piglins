@@ -1,1 +1,1 @@
-- Added support for 26.1.2
+- Only allow vanilla piglins to be picked up
