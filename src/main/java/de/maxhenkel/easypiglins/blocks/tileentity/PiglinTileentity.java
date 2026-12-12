@@ -35,7 +35,7 @@ public class PiglinTileentity extends FakeWorldTileentity {
 
     public Piglin getPiglinEntity() {
         if (piglinEntity == null && !piglin.isEmpty()) {
-            piglinEntity = PiglinData.createPiglin(piglin, level);
+            piglinEntity = PiglinData.createPiglin(piglin, level, true);
         }
         return piglinEntity;
     }
@@ -46,7 +46,7 @@ public class PiglinTileentity extends FakeWorldTileentity {
         if (piglin.isEmpty()) {
             piglinEntity = null;
         } else {
-            piglinEntity = PiglinData.createPiglin(piglin, level);
+            piglinEntity = PiglinData.createPiglin(piglin, level, true);
             onAddPiglin(piglinEntity);
         }
         setChanged();
