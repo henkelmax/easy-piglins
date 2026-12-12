@@ -1,1 +1,1 @@
-- Updated to 26.4
+- Only allow vanilla piglins to be picked up
