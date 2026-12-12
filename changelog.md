@@ -1,1 +1,1 @@
-- Updated NeoForge
+- Only allow vanilla piglins to be picked up
