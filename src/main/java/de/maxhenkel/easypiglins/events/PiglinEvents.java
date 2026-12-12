@@ -5,7 +5,7 @@ import de.maxhenkel.easypiglins.items.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
@@ -22,7 +22,7 @@ public class PiglinEvents {
         if (!(event.getTarget() instanceof Piglin piglin)) {
             return;
         }
-        if (!piglin.getType().equals(EntityTypes.PIGLIN)) {
+        if (!piglin.getType().equals(EntityType.PIGLIN)) {
             return;
         }
         Player player = event.getEntity();
