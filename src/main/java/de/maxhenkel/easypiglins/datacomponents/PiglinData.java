@@ -75,15 +75,17 @@ public class PiglinData {
     public Piglin getCachePiglin(Level level) {
         Piglin piglin = piglinCache.get();
         if (piglin == null) {
-            piglin = createPiglin(level, null);
+            piglin = createPiglin(level, null, true);
             piglinCache = new WeakReference<>(piglin);
         }
         return piglin;
     }
 
-    public Piglin createPiglin(Level level, @Nullable ItemStack stack) {
+    public Piglin createPiglin(Level level, @Nullable ItemStack stack, boolean fake) {
         Piglin v = new Piglin(EntityTypes.PIGLIN, level);
-        v.setId(Integer.MIN_VALUE);
+        if (fake) {
+            v.setId(Integer.MIN_VALUE);
+        }
         v.readAdditionalSaveData(ValueInputOutputUtils.createValueInput(EasyPiglinsMod.MODID, level.registryAccess(), nbt));
         if (stack != null) {
             Component customName = stack.get(DataComponents.CUSTOM_NAME);
@@ -97,9 +99,9 @@ public class PiglinData {
         return v;
     }
 
-    public static Piglin createPiglin(ItemStack stack, Level level) {
+    public static Piglin createPiglin(ItemStack stack, Level level, boolean fake) {
         PiglinData data = getOrCreate(stack);
-        return data.createPiglin(level, stack);
+        return data.createPiglin(level, stack, fake);
     }
 
     public static void applyToItem(ItemStack stack, Piglin piglin) {
